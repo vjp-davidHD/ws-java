@@ -6,7 +6,7 @@ package t5e18;
 import java.util.Scanner;
 /**
  *
- * @author alumno
+ * @author David
  */
 public class T5E18 {
 
@@ -14,65 +14,66 @@ public class T5E18 {
      * @param args the command line arguments
      */
     public static int pedirNumero(){
-        int numero;
         Scanner entrada = new Scanner(System.in);
+        int num;
         System.out.print("Introduce un número: ");
-        numero = entrada.nextInt();
-        return numero;
+        num = entrada.nextInt();
+        return num;
     }
     
-    public static void mostrarOpciones(){
-        
-        System.out.println("|1|- Sumar los números");
-        System.out.println("|2|- Restar los números");
-        System.out.println("|3|- Multiplicar los números");
-        System.out.println("|4|- Dividir los números");
-        System.out.println("|5|- Salir del programa");
-        
+    public static void mostrarMenu(){
+        System.out.println("\n1.-Sumar los números");
+        System.out.println("2.-Restar los números");
+        System.out.println("3.-Multiplicar los números");
+        System.out.println("4.-Dividir los números");
+        System.out.println("5.Salir del programa");
     }
     
     public static void main(String[] args) {
-        int dato = 0;
-        int resultado;
-        
+        int opcion = 0;
+        int valor;
         Numero n1 = new Numero(pedirNumero());
         Numero n2 = new Numero(pedirNumero());
         
         do{
-            mostrarOpciones();
-            dato = pedirNumero();
-            switch(dato){
+            mostrarMenu();
+            opcion = pedirNumero();
+            switch(opcion){
                 case 1 -> {
-                    resultado = n1.getValor() + n2.getValor();
-                    System.out.println("\nLa suma es: " + resultado);     
+                    valor = Operaciones.sumarNumeros(n1.getValor(), n2.getValor());
+                    System.out.println("La suma es de: " + valor);
                 }
                 
                 case 2 -> {
-                    resultado = n1.getValor() - n2.getValor();
-                    System.out.println("\nLa resta es: " + resultado);
+                    valor = Operaciones.restarNumero(n1.getValor(), n2.getValor());
+                    System.out.println("La resta es de: " + valor);
                 }
                 
                 case 3 -> {
-                    resultado = n1.getValor() * n2.getValor();
-                    System.out.println("\nLa multiplicación es: " + resultado);
+                    valor = Operaciones.multiplicarNumeros(n1.getValor(), n2.getValor());
+                    System.out.println("La multiplicación es de: " + valor);
                 }
                 
                 case 4 -> {
                     try{
-                        resultado = n1.getValor() / n2.getValor();
+                        valor = Operaciones.dividirNumeros(n1.getValor(), n2.getValor());
+                        System.out.println("La división es de: " + valor);
                     }catch(ArithmeticException e){
-                        System.out.println("\nERROR: No se puede dividir por 0, resultado = 0");
-                        resultado = 0;
+                        System.out.println("ERROR: " + e.getMessage());
+                        System.out.println("Error en la división");
                     }
                 }
                 
                 case 5 -> {
-                    System.out.println("\\nHa salido del programa");
+                    System.out.println("--= Saliendo del programa =--");
                 }
+                
+                default -> {
+                    System.out.println("Introduzca una opción válida");
+                }
+                
             }
-            
-        }while(dato != 5);
-        // TODO code application logic here
+        }while(opcion != 5);
     }
     
 }

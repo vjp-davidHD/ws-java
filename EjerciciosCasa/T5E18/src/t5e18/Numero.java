@@ -6,17 +6,16 @@ package t5e18;
 
 /**
  *
- * @author alumno
+ * @author David
  */
 public class Numero {
-    
     private int valor;
     
-    Numero(){
+    public Numero(){
         valor = 0;
     }
     
-    Numero(int valor){
+    public Numero(int valor){
         this.valor = valor;
     }
     
@@ -28,7 +27,8 @@ public class Numero {
         return valor;
     }
     
-    public void mostarNumeros(){
-        System.out.println("Numero: " + this.valor);
+    public void mostrarValores(){
+        System.out.println("Valor: " + valor);
     }
+    
 }
