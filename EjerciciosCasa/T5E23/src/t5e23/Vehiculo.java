@@ -9,5 +9,49 @@ package t5e23;
  * @author alumno
  */
 public class Vehiculo {
+    private String matricula;
+    private String modelo;
+    private int potenciaCV;
     
+    public Vehiculo(){
+        matricula = "";
+        modelo = "";
+        potenciaCV = 0;
+    }
+    
+    public Vehiculo(String matricula, String modelo, int potenciaCV){
+        this.matricula = matricula;
+        this.modelo = modelo;
+        this.potenciaCV = potenciaCV;
+    }
+    
+    public void setMatricula(String matricula){
+        this.matricula = matricula;
+    }
+    
+    public String getMaticula(){
+        return matricula;
+    }
+    
+    public void setModelo(String modelo){
+        this.modelo = modelo;
+    }
+    
+    public String getModelo(){
+        return modelo;
+    }
+    
+    public void setPotenciaCV(int potenciaCV){
+        this.potenciaCV = potenciaCV;
+    }
+    
+    public int getPotenciaCV(){
+        return potenciaCV;
+    }
+    
+    public void mostrarVehiculo(){
+        System.out.println("Matricula: " + matricula);
+        System.out.println("Modelo: " + modelo);
+        System.out.println("PotenciaCV: " + potenciaCV);
+    }
 }
