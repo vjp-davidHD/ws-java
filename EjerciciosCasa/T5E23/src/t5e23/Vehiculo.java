@@ -6,7 +6,7 @@ package t5e23;
 
 /**
  *
- * @author alumno
+ * @author David
  */
 public class Vehiculo {
     private String matricula;
@@ -50,8 +50,9 @@ public class Vehiculo {
     }
     
     public void mostrarVehiculo(){
-        System.out.println("Matricula: " + matricula);
+        System.out.println("\nMatricula: " + matricula);
         System.out.println("Modelo: " + modelo);
         System.out.println("PotenciaCV: " + potenciaCV);
     }
+
 }

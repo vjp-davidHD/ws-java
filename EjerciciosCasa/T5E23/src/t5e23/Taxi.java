@@ -6,9 +6,10 @@ package t5e23;
 
 /**
  *
- * @author alumno
+ * @author David
  */
-public class Taxi extends Vehiculo {
+public class Taxi extends Vehiculo{
+    
     private int numeroLicencia;
     
     public Taxi(){
@@ -16,8 +17,10 @@ public class Taxi extends Vehiculo {
         numeroLicencia = 0;        
     }
     
-    public Taxi(String matricula, String modelo, int potencia, int numeroLicencia){
-        super(matricula, modelo, potencia);
+    public Taxi(Vehiculo v, int numeroLicencia){
+        super(v.getMaticula(),
+                v.getModelo(),
+                v.getPotenciaCV());
         this.numeroLicencia = numeroLicencia;
     }
     
@@ -33,4 +36,5 @@ public class Taxi extends Vehiculo {
         super.mostrarVehiculo();
         System.out.println("numeroLicencia: " + numeroLicencia);
     }
+
 }
