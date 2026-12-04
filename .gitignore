@@ -22,3 +22,7 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+/EjerciciosCasa/T5E25/build/
+/EjerciciosCasa/T5E25/nbproject/private/
+/EjerciciosCasa/T5E28/build/
+/EjerciciosCasa/T5E28/nbproject/private/
