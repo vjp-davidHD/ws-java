@@ -34,10 +34,14 @@ public class Producto {
         this.numeroLote = numeroLote;
     }
     
+    public int getNumeroLote () {
+        return numeroLote;
+    }
+    
     @Override
     public String toString (){
         return "\nFecha caducidad: " + fechaCaducidad + "\n" +
-               "Numero de lote: " + numeroLote;
+               "Numero de lote: " + numeroLote +"\n";
     }
 }
 

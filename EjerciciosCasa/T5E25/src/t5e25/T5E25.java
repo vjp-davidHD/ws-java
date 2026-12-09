@@ -34,6 +34,20 @@ public class T5E25 {
         return numero;
     }
     
+    public static double controlarMonitor () {
+        double tamanio;
+        
+        do{
+            System.out.print("Introduce el tamaño del monitor: ");
+            tamanio = pedirNumeroDouble();
+            if(tamanio < 14) {
+                System.out.println("[x] El tamaño debe ser mayor que 14");
+            }
+        }while(tamanio < 14);
+        
+        return tamanio; 
+    }
+    
     public static double controlarPrecio () {
         double precio;
         
@@ -133,52 +147,35 @@ public class T5E25 {
         //----------= Servidor 1 =----------
         System.out.println("----------= Servidor 1 =----------");
         discoDuro = controlarCapacidadDD();
-        
         System.out.print("Introduce la cantidad de RAM: ");
         cantidadRAM = pedirNumeroInt();
-        
         modeloProcesador = elegirProcesador();
-        
         System.out.print("Introduce la tarjeta gráfica: ");
         modeloTG = pedirString();
-        
         precio = controlarPrecio();
-        
-        System.out.println("Introduce el tamaño del monitor: ");
-        tamanioMonitor = pedirNumeroDouble();
-        
-        System.out.println("Intrduce el modelo del teclado: ");
+        tamanioMonitor = controlarMonitor();
+        System.out.print("Intrduce el modelo del teclado: ");
         modeloTeclado = pedirString();
-        
-        System.out.println("Intrduce el modelo del raton: ");
+        System.out.print("Intrduce el modelo del raton: ");
         modeloRaton = pedirString();
         
-        
         Servidor s1 = new Servidor (cantidadRAM, discoDuro,  modeloProcesador, modeloTG, precio, tamanioMonitor, modeloTeclado, modeloRaton);
+  
         
         //----------= Servidor 2 =----------
         System.out.println("----------= Servidor 2 =----------");
         discoDuro = controlarCapacidadDD();
-        
         System.out.print("Introduce la cantidad de RAM: ");
-        cantidadRAM = pedirNumeroInt();
-        
-        modeloProcesador = elegirProcesador();
-        
+        cantidadRAM = pedirNumeroInt();        
+        modeloProcesador = elegirProcesador();       
         System.out.print("Introduce la tarjeta gráfica: ");
-        modeloTG = pedirString();
-        
-        precio = controlarPrecio();
-        
-        System.out.println("Introduce el tamaño del monitor: ");
-        tamanioMonitor = pedirNumeroDouble();
-        
-        System.out.println("Intrduce el modelo del teclado: ");
-        modeloTeclado = pedirString();
-        
-        System.out.println("Intrduce el modelo del raton: ");
-        modeloRaton = pedirString();
-        
+        modeloTG = pedirString();       
+        precio = controlarPrecio();       
+        tamanioMonitor = controlarMonitor();      
+        System.out.print("Intrduce el modelo del teclado: ");
+        modeloTeclado = pedirString();       
+        System.out.print("Intrduce el modelo del raton: ");
+        modeloRaton = pedirString();       
         
         Servidor s2 = new Servidor ();
         s2.setCantidadRAM(cantidadRAM);
@@ -193,56 +190,40 @@ public class T5E25 {
         
         //----------= Portatil 1 =----------
         System.out.println("----------= Portatil 1 =----------");
-        discoDuro = controlarCapacidadDD();
-        
+        discoDuro = controlarCapacidadDD();     
         System.out.print("Introduce la cantidad de RAM: ");
-        cantidadRAM = pedirNumeroInt();
-        
-        modeloProcesador = elegirProcesador();
-        
+        cantidadRAM = pedirNumeroInt();      
+        modeloProcesador = elegirProcesador();     
         System.out.print("Introduce la tarjeta gráfica: ");
-        modeloTG = pedirString();
-        
-        precio = controlarPrecio();
-        
-        System.out.println("Introduce la marca: ");
-        marca = pedirString();
-        
-        System.out.println("Intrduce el tamaño de la pantalla: ");
-        tamanioPantalla = pedirNumeroDouble();
-        
-        System.out.println("Intrduce el peso: ");
-        peso = pedirNumeroDouble();
-        
+        modeloTG = pedirString();   
+        precio = controlarPrecio();    
+        System.out.print("Introduce la marca: ");
+        marca = pedirString();    
+        System.out.print("Intrduce el tamaño de la pantalla: ");
+        tamanioPantalla = pedirNumeroDouble();    
+        System.out.print("Intrduce el peso: ");
+        peso = pedirNumeroDouble();     
         
         Portatil p1 = new Portatil (cantidadRAM, discoDuro,  modeloProcesador, modeloTG, precio, marca, tamanioPantalla, peso);
+   
         
-        //----------= Portatil 1 =----------
+        //----------= Portatil 2 =----------
         System.out.println("----------= Portatil 2 =----------");
-        discoDuro = controlarCapacidadDD();
-        
+        discoDuro = controlarCapacidadDD();    
         System.out.print("Introduce la cantidad de RAM: ");
-        cantidadRAM = pedirNumeroInt();
-        
-        modeloProcesador = elegirProcesador();
-        
+        cantidadRAM = pedirNumeroInt();    
+        modeloProcesador = elegirProcesador();     
         System.out.print("Introduce la tarjeta gráfica: ");
-        modeloTG = pedirString();
+        modeloTG = pedirString();        
+        precio = controlarPrecio();        
+        System.out.print("Introduce la marca: ");
+        marca = pedirString();        
+        System.out.print("Intrduce el tamaño de la pantalla: ");
+        tamanioPantalla = pedirNumeroDouble();       
+        System.out.print("Intrduce el peso: ");
+        peso = pedirNumeroDouble();       
         
-        precio = controlarPrecio();
-        
-        System.out.println("Introduce la marca: ");
-        marca = pedirString();
-        
-        System.out.println("Intrduce el tamaño de la pantalla: ");
-        tamanioPantalla = pedirNumeroDouble();
-        
-        System.out.println("Intrduce el peso: ");
-        peso = pedirNumeroDouble();
-        
-        
-        Portatil p2 = new Portatil ();
-        
+        Portatil p2 = new Portatil ();       
         p2.setCantidadRAM(cantidadRAM);
         p2.setCapacidadDD(discoDuro);
         p2.setModeloProcesador(modeloProcesador);
